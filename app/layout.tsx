@@ -5,6 +5,7 @@ import { GeistMono } from 'geist/font/mono';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { Suspense } from 'react';
+import Script from 'next/script'
 
 export const metadata: Metadata = {
 	title: "PROCIRE - Services professionnels d'entretien ménager au Canada",
@@ -30,6 +31,22 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='fr'>
+			      <head>
+			        {/* Google tag (gtag.js) */}
+			        <Script 
+			          src="https://www.googletagmanager.com/gtag/js?id=AW-18020802091" 
+			          strategy="afterInteractive" 
+			          async
+			        />
+			        <Script id="gtag-init" strategy="afterInteractive">
+			          {`
+			            window.dataLayer = window.dataLayer || [];
+			            function gtag(){dataLayer.push(arguments);}
+			            gtag('js', new Date());
+			            gtag('config', 'AW-18020802091');
+			          `}
+			        </Script>
+			      </head>
 			<body
 				className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}
 			>
